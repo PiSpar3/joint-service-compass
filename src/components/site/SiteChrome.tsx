@@ -115,7 +115,7 @@ export function Header() {
               {item.children && (
                 <div className="invisible absolute left-0 top-full z-50 min-w-64 border border-border border-t-2 border-t-primary bg-popover py-2 opacity-0 shadow-xl transition group-hover:visible group-hover:opacity-100">
                   {item.children.map((c) => (
-                    <Link key={c.label} to={c.to} hash={c.hash} className="block px-4 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
+                    <Link key={c.label} to={c.to} {...(c.hash ? { hash: c.hash } : {})} className="block px-4 py-2 text-sm text-muted-foreground hover:bg-accent hover:text-foreground">
                       {c.label}
                     </Link>
                   ))}
@@ -136,7 +136,7 @@ export function Header() {
                 {item.label}
               </Link>
               {item.children?.map((c) => (
-                <Link key={c.label} to={c.to} hash={c.hash} onClick={() => setOpen(false)} className="block py-1 pl-3 text-sm text-muted-foreground">
+                <Link key={c.label} to={c.to} {...(c.hash ? { hash: c.hash } : {})} onClick={() => setOpen(false)} className="block py-1 pl-3 text-sm text-muted-foreground">
                   {c.label}
                 </Link>
               ))}
