@@ -1,0 +1,2 @@
+create policy "public upload submissions" on storage.objects for insert to anon, authenticated with check (bucket_id = 'submissions');
+create policy "staff read submissions" on storage.objects for select to authenticated using (bucket_id = 'submissions' and public.is_staff(auth.uid()));
