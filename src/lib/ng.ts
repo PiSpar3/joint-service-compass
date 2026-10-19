@@ -1,0 +1,62 @@
+export const STATES: Record<string, string[]> = {
+  "FCT HQ": ["AMAC", "Bwari", "Gwagwalada", "Kuje", "Abaji", "Kwali"],
+  Abia: ["Aba North", "Aba South", "Umuahia North", "Ohafia"],
+  Adamawa: ["Yola North", "Yola South", "Mubi North", "Numan"],
+  "Akwa Ibom": ["Uyo", "Eket", "Ikot Ekpene", "Oron"],
+  Anambra: ["Awka South", "Onitsha North", "Nnewi North", "Ihiala"],
+  Bauchi: ["Bauchi", "Azare", "Misau", "Toro"],
+  Bayelsa: ["Yenagoa", "Brass", "Ogbia", "Sagbama"],
+  Benue: ["Makurdi", "Gboko", "Otukpo", "Katsina-Ala"],
+  Borno: ["Maiduguri", "Bama", "Konduga", "Gwoza", "Dikwa", "Monguno"],
+  "Cross River": ["Calabar Municipal", "Ikom", "Ogoja", "Obudu"],
+  Delta: ["Warri South", "Asaba (Oshimili South)", "Sapele", "Ughelli North"],
+  Ebonyi: ["Abakaliki", "Afikpo North", "Ikwo", "Ohaukwu"],
+  Edo: ["Oredo", "Egor", "Ikpoba-Okha", "Auchi (Etsako West)"],
+  Ekiti: ["Ado-Ekiti", "Ikere", "Ijero", "Oye"],
+  Enugu: ["Enugu North", "Nsukka", "Udi", "Oji River"],
+  Gombe: ["Gombe", "Billiri", "Kaltungo", "Dukku"],
+  Imo: ["Owerri Municipal", "Orlu", "Okigwe", "Oguta"],
+  Jigawa: ["Dutse", "Hadejia", "Gumel", "Kazaure"],
+  Kaduna: ["Kaduna North", "Kaduna South", "Zaria", "Birnin Gwari", "Kafanchan"],
+  Kano: ["Nassarawa", "Fagge", "Gwale", "Dala", "Tarauni"],
+  Katsina: ["Katsina", "Daura", "Funtua", "Malumfashi"],
+  Kebbi: ["Birnin Kebbi", "Argungu", "Yauri", "Zuru"],
+  Kogi: ["Lokoja", "Okene", "Idah", "Kabba"],
+  Kwara: ["Ilorin West", "Ilorin East", "Offa", "Patigi"],
+  Lagos: ["Ikeja", "Surulere", "Epe", "Ikorodu", "Badagry", "Eti-Osa"],
+  Nasarawa: ["Lafia", "Keffi", "Akwanga", "Karu"],
+  Niger: ["Minna (Chanchaga)", "Bida", "Kontagora", "Suleja"],
+  Ogun: ["Abeokuta South", "Ijebu Ode", "Sagamu", "Ota (Ado-Odo)"],
+  Ondo: ["Akure South", "Ondo West", "Owo", "Okitipupa"],
+  Osun: ["Osogbo", "Ife Central", "Ilesa East", "Ede North"],
+  Oyo: ["Ibadan North", "Ogbomosho North", "Oyo East", "Iseyin"],
+  Plateau: ["Jos North", "Jos South", "Pankshin", "Shendam"],
+  Rivers: ["Port Harcourt", "Obio-Akpor", "Bonny", "Eleme"],
+  Sokoto: ["Sokoto North", "Sokoto South", "Wamakko", "Tambuwal"],
+  Taraba: ["Jalingo", "Wukari", "Takum", "Bali"],
+  Yobe: ["Damaturu", "Potiskum", "Gashua (Bade)", "Nguru"],
+  Zamfara: ["Gusau", "Kaura Namoda", "Talata Mafara", "Anka"],
+};
+export const STATE_NAMES = Object.keys(STATES);
+
+export const TIP_CATEGORIES = [
+  "Infiltration/Insurgency",
+  "Illegal Arms Trade",
+  "Kidnapping Risk",
+  "Vandalism",
+  "Sabotage",
+  "Civil Unrest",
+];
+
+export const RANKS = [
+  "Commander General",
+  "Commandant",
+  "Deputy Commandant",
+  "Superintendent",
+  "Deputy Superintendent",
+  "Field Officer I",
+  "Field Officer II",
+  "Recruit",
+];
+export const UNIT_WINGS = ["Intelligence", "Tactical Field", "Logistics", "Provost"];
+export const DUTY_STATUSES = ["ACTIVE", "SUSPENDED", "DISCHARGED", "DECEASED"];
