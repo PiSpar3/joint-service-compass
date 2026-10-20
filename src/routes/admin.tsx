@@ -35,7 +35,7 @@ function AdminLayout() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const role = staff.roles[0];
+  const role = staff.roles[0] ?? { role: "desk_officer" as const, state: null };
   const roleLabel = role.role.replace(/_/g, " ").toUpperCase() + (role.state ? ` · ${role.state}` : "");
 
   async function signOut() {
