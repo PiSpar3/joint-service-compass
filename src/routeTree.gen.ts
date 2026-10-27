@@ -20,6 +20,9 @@ import { Route as RegistryRouteImport } from './routes/registry'
 import { Route as TipLineRouteImport } from './routes/tip-line'
 import { Route as VerifyRouteImport } from './routes/verify'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
+import { Route as AdminPersonnelRouteImport } from './routes/admin.personnel'
+import { Route as AdminTipsRouteImport } from './routes/admin.tips'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as RecruitmentApplyRouteImport } from './routes/recruitment.apply'
 import { Route as RecruitmentStatusRouteImport } from './routes/recruitment.status'
@@ -79,6 +82,21 @@ const AdminIndexRoute = AdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminApplicationsRoute = AdminApplicationsRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPersonnelRoute = AdminPersonnelRouteImport.update({
+  id: '/personnel',
+  path: '/personnel',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminTipsRoute = AdminTipsRouteImport.update({
+  id: '/tips',
+  path: '/tips',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin_/login',
   path: '/admin/login',
@@ -106,6 +124,9 @@ export interface FileRoutesByFullPath {
   '/registry': typeof RegistryRoute
   '/tip-line': typeof TipLineRoute
   '/verify': typeof VerifyRoute
+  '/admin/applications': typeof AdminApplicationsRoute
+  '/admin/personnel': typeof AdminPersonnelRoute
+  '/admin/tips': typeof AdminTipsRoute
   '/admin/login': typeof AdminLoginRoute
   '/recruitment/apply': typeof RecruitmentApplyRoute
   '/recruitment/status': typeof RecruitmentStatusRoute
@@ -121,6 +142,9 @@ export interface FileRoutesByTo {
   '/registry': typeof RegistryRoute
   '/tip-line': typeof TipLineRoute
   '/verify': typeof VerifyRoute
+  '/admin/applications': typeof AdminApplicationsRoute
+  '/admin/personnel': typeof AdminPersonnelRoute
+  '/admin/tips': typeof AdminTipsRoute
   '/admin/login': typeof AdminLoginRoute
   '/recruitment/apply': typeof RecruitmentApplyRoute
   '/recruitment/status': typeof RecruitmentStatusRoute
@@ -138,6 +162,9 @@ export interface FileRoutesById {
   '/registry': typeof RegistryRoute
   '/tip-line': typeof TipLineRoute
   '/verify': typeof VerifyRoute
+  '/admin/applications': typeof AdminApplicationsRoute
+  '/admin/personnel': typeof AdminPersonnelRoute
+  '/admin/tips': typeof AdminTipsRoute
   '/admin_/login': typeof AdminLoginRoute
   '/recruitment/apply': typeof RecruitmentApplyRoute
   '/recruitment/status': typeof RecruitmentStatusRoute
@@ -156,6 +183,9 @@ export interface FileRouteTypes {
     | '/registry'
     | '/tip-line'
     | '/verify'
+    | '/admin/applications'
+    | '/admin/personnel'
+    | '/admin/tips'
     | '/admin/login'
     | '/recruitment/apply'
     | '/recruitment/status'
@@ -171,6 +201,9 @@ export interface FileRouteTypes {
     | '/registry'
     | '/tip-line'
     | '/verify'
+    | '/admin/applications'
+    | '/admin/personnel'
+    | '/admin/tips'
     | '/admin/login'
     | '/recruitment/apply'
     | '/recruitment/status'
@@ -187,6 +220,9 @@ export interface FileRouteTypes {
     | '/registry'
     | '/tip-line'
     | '/verify'
+    | '/admin/applications'
+    | '/admin/personnel'
+    | '/admin/tips'
     | '/admin_/login'
     | '/recruitment/apply'
     | '/recruitment/status'
@@ -286,6 +322,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminIndexRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/applications': {
+      id: '/admin/applications'
+      path: '/applications'
+      fullPath: '/admin/applications'
+      preLoaderRoute: typeof AdminApplicationsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/personnel': {
+      id: '/admin/personnel'
+      path: '/personnel'
+      fullPath: '/admin/personnel'
+      preLoaderRoute: typeof AdminPersonnelRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/tips': {
+      id: '/admin/tips'
+      path: '/tips'
+      fullPath: '/admin/tips'
+      preLoaderRoute: typeof AdminTipsRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin_/login': {
       id: '/admin_/login'
       path: '/admin/login'
@@ -311,10 +368,16 @@ declare module '@tanstack/react-router' {
 }
 
 interface AdminRouteChildren {
+  AdminApplicationsRoute: typeof AdminApplicationsRoute
+  AdminPersonnelRoute: typeof AdminPersonnelRoute
+  AdminTipsRoute: typeof AdminTipsRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
+  AdminApplicationsRoute: AdminApplicationsRoute,
+  AdminPersonnelRoute: AdminPersonnelRoute,
+  AdminTipsRoute: AdminTipsRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
