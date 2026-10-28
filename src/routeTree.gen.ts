@@ -15,6 +15,7 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as OperationsRouteImport } from './routes/operations'
+import { Route as RecruitmentRouteImport } from './routes/recruitment'
 import { Route as RegistryRouteImport } from './routes/registry'
 import { Route as TipLineRouteImport } from './routes/tip-line'
 import { Route as VerifyRouteImport } from './routes/verify'
@@ -55,6 +56,11 @@ const MediaRoute = MediaRouteImport.update({
 const OperationsRoute = OperationsRouteImport.update({
   id: '/operations',
   path: '/operations',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecruitmentRoute = RecruitmentRouteImport.update({
+  id: '/recruitment',
+  path: '/recruitment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegistryRoute = RegistryRouteImport.update({
@@ -98,19 +104,19 @@ const AdminLoginRoute = AdminLoginRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const RecruitmentIndexRoute = RecruitmentIndexRouteImport.update({
-  id: '/recruitment/',
-  path: '/recruitment/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => RecruitmentRoute,
 } as any)
 const RecruitmentApplyRoute = RecruitmentApplyRouteImport.update({
-  id: '/recruitment/apply',
-  path: '/recruitment/apply',
-  getParentRoute: () => rootRouteImport,
+  id: '/apply',
+  path: '/apply',
+  getParentRoute: () => RecruitmentRoute,
 } as any)
 const RecruitmentStatusRoute = RecruitmentStatusRouteImport.update({
-  id: '/recruitment/status',
-  path: '/recruitment/status',
-  getParentRoute: () => rootRouteImport,
+  id: '/status',
+  path: '/status',
+  getParentRoute: () => RecruitmentRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -120,6 +126,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
+  '/recruitment': typeof RecruitmentRouteWithChildren
   '/registry': typeof RegistryRoute
   '/tip-line': typeof TipLineRoute
   '/verify': typeof VerifyRoute
@@ -158,6 +165,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
+  '/recruitment': typeof RecruitmentRouteWithChildren
   '/registry': typeof RegistryRoute
   '/tip-line': typeof TipLineRoute
   '/verify': typeof VerifyRoute
@@ -179,6 +187,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/media'
     | '/operations'
+    | '/recruitment'
     | '/registry'
     | '/tip-line'
     | '/verify'
@@ -216,6 +225,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/media'
     | '/operations'
+    | '/recruitment'
     | '/registry'
     | '/tip-line'
     | '/verify'
@@ -236,13 +246,11 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   MediaRoute: typeof MediaRoute
   OperationsRoute: typeof OperationsRoute
+  RecruitmentRoute: typeof RecruitmentRouteWithChildren
   RegistryRoute: typeof RegistryRoute
   TipLineRoute: typeof TipLineRoute
   VerifyRoute: typeof VerifyRoute
   AdminLoginRoute: typeof AdminLoginRoute
-  RecruitmentApplyRoute: typeof RecruitmentApplyRoute
-  RecruitmentStatusRoute: typeof RecruitmentStatusRoute
-  RecruitmentIndexRoute: typeof RecruitmentIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -287,6 +295,13 @@ declare module '@tanstack/react-router' {
       path: '/operations'
       fullPath: '/operations'
       preLoaderRoute: typeof OperationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recruitment': {
+      id: '/recruitment'
+      path: '/recruitment'
+      fullPath: '/recruitment'
+      preLoaderRoute: typeof RecruitmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/registry': {
@@ -347,24 +362,24 @@ declare module '@tanstack/react-router' {
     }
     '/recruitment/': {
       id: '/recruitment/'
-      path: '/recruitment'
+      path: '/'
       fullPath: '/recruitment/'
       preLoaderRoute: typeof RecruitmentIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof RecruitmentRoute
     }
     '/recruitment/apply': {
       id: '/recruitment/apply'
-      path: '/recruitment/apply'
+      path: '/apply'
       fullPath: '/recruitment/apply'
       preLoaderRoute: typeof RecruitmentApplyRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof RecruitmentRoute
     }
     '/recruitment/status': {
       id: '/recruitment/status'
-      path: '/recruitment/status'
+      path: '/status'
       fullPath: '/recruitment/status'
       preLoaderRoute: typeof RecruitmentStatusRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof RecruitmentRoute
     }
   }
 }
@@ -385,6 +400,22 @@ const AdminRouteChildren: AdminRouteChildren = {
 
 const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
+interface RecruitmentRouteChildren {
+  RecruitmentApplyRoute: typeof RecruitmentApplyRoute
+  RecruitmentStatusRoute: typeof RecruitmentStatusRoute
+  RecruitmentIndexRoute: typeof RecruitmentIndexRoute
+}
+
+const RecruitmentRouteChildren: RecruitmentRouteChildren = {
+  RecruitmentApplyRoute: RecruitmentApplyRoute,
+  RecruitmentStatusRoute: RecruitmentStatusRoute,
+  RecruitmentIndexRoute: RecruitmentIndexRoute,
+}
+
+const RecruitmentRouteWithChildren = RecruitmentRoute._addFileChildren(
+  RecruitmentRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
@@ -392,13 +423,11 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   MediaRoute: MediaRoute,
   OperationsRoute: OperationsRoute,
+  RecruitmentRoute: RecruitmentRouteWithChildren,
   RegistryRoute: RegistryRoute,
   TipLineRoute: TipLineRoute,
   VerifyRoute: VerifyRoute,
   AdminLoginRoute: AdminLoginRoute,
-  RecruitmentApplyRoute: RecruitmentApplyRoute,
-  RecruitmentStatusRoute: RecruitmentStatusRoute,
-  RecruitmentIndexRoute: RecruitmentIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
