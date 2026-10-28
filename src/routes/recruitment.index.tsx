@@ -4,7 +4,7 @@ import { PageHero } from "@/components/site/SiteChrome";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
 
-export const Route = createFileRoute("/recruitment")({
+export const Route = createFileRoute("/recruitment/")({
   head: () => seo("Recruitment & Enlistment Portal", "2026 nationwide enlistment — General Enlistment and Direct Short Service Commission. Applications are free."),
   component: Recruitment,
 });
