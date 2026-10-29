@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, Save, Send } from "lucide-react";
 import { toast } from "sonner";
@@ -131,8 +131,8 @@ function TipsRoom() {
           </thead>
           <tbody>
             {filtered.map((t) => (
-              <>
-                <tr key={t.id} className="cursor-pointer border-t border-border hover:bg-accent" onClick={() => openTip(t)}>
+              <Fragment key={t.id}>
+                <tr className="cursor-pointer border-t border-border hover:bg-accent" onClick={() => openTip(t)}>
                   <td className="p-3 font-mono text-xs">{t.tracking_code}</td>
                   <td className="p-3 font-bold">{t.category}</td>
                   <td className="p-3">
@@ -150,7 +150,7 @@ function TipsRoom() {
                   <td className="p-3"><ChevronDown className={`h-4 w-4 transition ${openId === t.id ? "rotate-180" : ""}`} /></td>
                 </tr>
                 {openId === t.id && (
-                  <tr key={`${t.id}-open`} className="border-t border-border bg-card">
+                  <tr className="border-t border-border bg-card">
                     <td colSpan={7} className="p-4">
                       <div className="max-w-3xl space-y-4">
                         <div>
@@ -201,7 +201,7 @@ function TipsRoom() {
                     </td>
                   </tr>
                 )}
-              </>
+              </Fragment>
             ))}
             {filtered.length === 0 && (
               <tr className="border-t border-border"><td colSpan={7} className="p-8 text-center text-muted-foreground">No tips match this filter.</td></tr>
