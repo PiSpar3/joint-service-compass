@@ -91,6 +91,10 @@ export type Database = {
           avatar_url: string | null
           clearance_id: string
           created_at: string
+          duty_post_lat: number | null
+          duty_post_lng: number | null
+          duty_post_name: string | null
+          duty_post_updated_at: string | null
           emergency_contact: string | null
           enlistment_date: string
           full_name: string
@@ -109,6 +113,10 @@ export type Database = {
           avatar_url?: string | null
           clearance_id?: string
           created_at?: string
+          duty_post_lat?: number | null
+          duty_post_lng?: number | null
+          duty_post_name?: string | null
+          duty_post_updated_at?: string | null
           emergency_contact?: string | null
           enlistment_date: string
           full_name: string
@@ -127,6 +135,10 @@ export type Database = {
           avatar_url?: string | null
           clearance_id?: string
           created_at?: string
+          duty_post_lat?: number | null
+          duty_post_lng?: number | null
+          duty_post_name?: string | null
+          duty_post_updated_at?: string | null
           emergency_contact?: string | null
           enlistment_date?: string
           full_name?: string
@@ -142,6 +154,47 @@ export type Database = {
           unit_wing?: string
         }
         Relationships: []
+      }
+      personnel_locations: {
+        Row: {
+          accuracy_m: number | null
+          created_at: string
+          id: string
+          latitude: number
+          longitude: number
+          personnel_id: string
+          recorded_at: string
+          source: string
+        }
+        Insert: {
+          accuracy_m?: number | null
+          created_at?: string
+          id?: string
+          latitude: number
+          longitude: number
+          personnel_id: string
+          recorded_at?: string
+          source?: string
+        }
+        Update: {
+          accuracy_m?: number | null
+          created_at?: string
+          id?: string
+          latitude?: number
+          longitude?: number
+          personnel_id?: string
+          recorded_at?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "personnel_locations_personnel_id_fkey"
+            columns: ["personnel_id"]
+            isOneToOne: false
+            referencedRelation: "personnel"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       recruitment_applications: {
         Row: {
@@ -294,6 +347,58 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      officer_live_locations: {
+        Args: never
+        Returns: {
+          duty_post_lat: number
+          duty_post_lng: number
+          duty_post_name: string
+          duty_post_updated_at: string
+          full_name: string
+          last_accuracy: number
+          last_lat: number
+          last_lng: number
+          last_seen: string
+          last_source: string
+          lga_unit: string
+          personnel_id: string
+          rank: string
+          service_number: string
+          state_command: string
+          status: string
+          unit_wing: string
+        }[]
+      }
+      officer_location_history: {
+        Args: { _hours?: number; _personnel_id: string }
+        Returns: {
+          accuracy_m: number
+          id: string
+          latitude: number
+          longitude: number
+          recorded_at: string
+          source: string
+        }[]
+      }
+      report_officer_location: {
+        Args: {
+          _accuracy_m?: number
+          _clearance_id: string
+          _lat: number
+          _lng: number
+          _service_number: string
+        }
+        Returns: string
+      }
+      set_officer_duty_post: {
+        Args: {
+          _lat: number
+          _lng: number
+          _name: string
+          _personnel_id: string
+        }
+        Returns: undefined
+      }
       submit_application: { Args: { _data: Json }; Returns: string }
       submit_tip: {
         Args: {
