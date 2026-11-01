@@ -9,5 +9,5 @@
 - [x] Admin portal: login + gated dashboard (overview KPIs, audit trail)
 - [x] Admin modules: tips triage, applications vetting, personnel registry (add/edit, promote, duty status, print ID with QR)
 - [x] Role-appropriate admin access: super_admin nationwide, state_commander own state, desk_officer read-only (RLS + gated UI)
-- [ ] End-to-end verification of public + admin flows
-- [ ] Email notifications when an application's vetting status changes
+- [x] End-to-end verification of public + admin flows (browser-tested against the live app)
+- [ ] Email notifications when an application's vetting status changes — BLOCKED on sender domain setup (user owns a domain; scaffold tool requires it first, then wire sendTemplateEmail into a vetting server function)
