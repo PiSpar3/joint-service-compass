@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DutyRouteImport } from './routes/duty'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as OperationsRouteImport } from './routes/operations'
 import { Route as RecruitmentRouteImport } from './routes/recruitment'
@@ -46,6 +47,11 @@ const AdminRoute = AdminRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DutyRoute = DutyRouteImport.update({
+  id: '/duty',
+  path: '/duty',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediaRoute = MediaRouteImport.update({
@@ -124,6 +130,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/duty': typeof DutyRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
   '/recruitment': typeof RecruitmentRouteWithChildren
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/duty': typeof DutyRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
   '/registry': typeof RegistryRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/duty': typeof DutyRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
   '/recruitment': typeof RecruitmentRouteWithChildren
@@ -185,6 +194,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/duty'
     | '/media'
     | '/operations'
     | '/recruitment'
@@ -204,6 +214,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/duty'
     | '/media'
     | '/operations'
     | '/registry'
@@ -223,6 +234,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/duty'
     | '/media'
     | '/operations'
     | '/recruitment'
@@ -244,6 +256,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
+  DutyRoute: typeof DutyRoute
   MediaRoute: typeof MediaRoute
   OperationsRoute: typeof OperationsRoute
   RecruitmentRoute: typeof RecruitmentRouteWithChildren
@@ -281,6 +294,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duty': {
+      id: '/duty'
+      path: '/duty'
+      fullPath: '/duty'
+      preLoaderRoute: typeof DutyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/media': {
@@ -421,6 +441,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
+  DutyRoute: DutyRoute,
   MediaRoute: MediaRoute,
   OperationsRoute: OperationsRoute,
   RecruitmentRoute: RecruitmentRouteWithChildren,
