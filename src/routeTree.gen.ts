@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DutyRouteImport } from './routes/duty'
 import { Route as MediaRouteImport } from './routes/media'
 import { Route as OperationsRouteImport } from './routes/operations'
 import { Route as RecruitmentRouteImport } from './routes/recruitment'
@@ -23,6 +24,7 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminApplicationsRouteImport } from './routes/admin.applications'
 import { Route as AdminPersonnelRouteImport } from './routes/admin.personnel'
 import { Route as AdminTipsRouteImport } from './routes/admin.tips'
+import { Route as AdminTrackingRouteImport } from './routes/admin.tracking'
 import { Route as AdminLoginRouteImport } from './routes/admin_.login'
 import { Route as RecruitmentIndexRouteImport } from './routes/recruitment.index'
 import { Route as RecruitmentApplyRouteImport } from './routes/recruitment.apply'
@@ -46,6 +48,11 @@ const AdminRoute = AdminRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DutyRoute = DutyRouteImport.update({
+  id: '/duty',
+  path: '/duty',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MediaRoute = MediaRouteImport.update({
@@ -98,6 +105,11 @@ const AdminTipsRoute = AdminTipsRouteImport.update({
   path: '/tips',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminTrackingRoute = AdminTrackingRouteImport.update({
+  id: '/tracking',
+  path: '/tracking',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/admin_/login',
   path: '/admin/login',
@@ -124,6 +136,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/duty': typeof DutyRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
   '/recruitment': typeof RecruitmentRouteWithChildren
@@ -133,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/personnel': typeof AdminPersonnelRoute
   '/admin/tips': typeof AdminTipsRoute
+  '/admin/tracking': typeof AdminTrackingRoute
   '/admin/login': typeof AdminLoginRoute
   '/recruitment/apply': typeof RecruitmentApplyRoute
   '/recruitment/status': typeof RecruitmentStatusRoute
@@ -143,6 +157,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
+  '/duty': typeof DutyRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
   '/registry': typeof RegistryRoute
@@ -151,6 +166,7 @@ export interface FileRoutesByTo {
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/personnel': typeof AdminPersonnelRoute
   '/admin/tips': typeof AdminTipsRoute
+  '/admin/tracking': typeof AdminTrackingRoute
   '/admin/login': typeof AdminLoginRoute
   '/recruitment/apply': typeof RecruitmentApplyRoute
   '/recruitment/status': typeof RecruitmentStatusRoute
@@ -163,6 +179,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
   '/contact': typeof ContactRoute
+  '/duty': typeof DutyRoute
   '/media': typeof MediaRoute
   '/operations': typeof OperationsRoute
   '/recruitment': typeof RecruitmentRouteWithChildren
@@ -172,6 +189,7 @@ export interface FileRoutesById {
   '/admin/applications': typeof AdminApplicationsRoute
   '/admin/personnel': typeof AdminPersonnelRoute
   '/admin/tips': typeof AdminTipsRoute
+  '/admin/tracking': typeof AdminTrackingRoute
   '/admin_/login': typeof AdminLoginRoute
   '/recruitment/apply': typeof RecruitmentApplyRoute
   '/recruitment/status': typeof RecruitmentStatusRoute
@@ -185,6 +203,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/duty'
     | '/media'
     | '/operations'
     | '/recruitment'
@@ -194,6 +213,7 @@ export interface FileRouteTypes {
     | '/admin/applications'
     | '/admin/personnel'
     | '/admin/tips'
+    | '/admin/tracking'
     | '/admin/login'
     | '/recruitment/apply'
     | '/recruitment/status'
@@ -204,6 +224,7 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/contact'
+    | '/duty'
     | '/media'
     | '/operations'
     | '/registry'
@@ -212,6 +233,7 @@ export interface FileRouteTypes {
     | '/admin/applications'
     | '/admin/personnel'
     | '/admin/tips'
+    | '/admin/tracking'
     | '/admin/login'
     | '/recruitment/apply'
     | '/recruitment/status'
@@ -223,6 +245,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/admin'
     | '/contact'
+    | '/duty'
     | '/media'
     | '/operations'
     | '/recruitment'
@@ -232,6 +255,7 @@ export interface FileRouteTypes {
     | '/admin/applications'
     | '/admin/personnel'
     | '/admin/tips'
+    | '/admin/tracking'
     | '/admin_/login'
     | '/recruitment/apply'
     | '/recruitment/status'
@@ -244,6 +268,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
   ContactRoute: typeof ContactRoute
+  DutyRoute: typeof DutyRoute
   MediaRoute: typeof MediaRoute
   OperationsRoute: typeof OperationsRoute
   RecruitmentRoute: typeof RecruitmentRouteWithChildren
@@ -281,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/duty': {
+      id: '/duty'
+      path: '/duty'
+      fullPath: '/duty'
+      preLoaderRoute: typeof DutyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/media': {
@@ -353,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminTipsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/tracking': {
+      id: '/admin/tracking'
+      path: '/tracking'
+      fullPath: '/admin/tracking'
+      preLoaderRoute: typeof AdminTrackingRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin_/login': {
       id: '/admin_/login'
       path: '/admin/login'
@@ -388,6 +427,7 @@ interface AdminRouteChildren {
   AdminApplicationsRoute: typeof AdminApplicationsRoute
   AdminPersonnelRoute: typeof AdminPersonnelRoute
   AdminTipsRoute: typeof AdminTipsRoute
+  AdminTrackingRoute: typeof AdminTrackingRoute
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
@@ -395,6 +435,7 @@ const AdminRouteChildren: AdminRouteChildren = {
   AdminApplicationsRoute: AdminApplicationsRoute,
   AdminPersonnelRoute: AdminPersonnelRoute,
   AdminTipsRoute: AdminTipsRoute,
+  AdminTrackingRoute: AdminTrackingRoute,
   AdminIndexRoute: AdminIndexRoute,
 }
 
@@ -421,6 +462,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
   ContactRoute: ContactRoute,
+  DutyRoute: DutyRoute,
   MediaRoute: MediaRoute,
   OperationsRoute: OperationsRoute,
   RecruitmentRoute: RecruitmentRouteWithChildren,
