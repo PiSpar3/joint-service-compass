@@ -39,7 +39,7 @@ function DutyCheckIn() {
       _accuracy_m: position.coords.accuracy ?? null,
     });
     if (error) {
-      setGeoError(error.message.replace(/^.*?'|'.*$/g, (m) => m) || error.message);
+      setGeoError(error.message);
       toast.error(error.message);
       return false;
     }
@@ -69,7 +69,11 @@ function DutyCheckIn() {
       toast.error("Service number not recognised.");
       return;
     }
-    const record = rows[0];
+    const record = rows?.[0];
+    if (!record) {
+      toast.error("Service number not recognised.");
+      return;
+    }
     if (record.clearance_id.toUpperCase() !== cid) {
       toast.error("Clearance ID does not match this service number.");
       return;
