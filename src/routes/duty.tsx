@@ -39,7 +39,7 @@ function DutyCheckIn() {
       _accuracy_m: position.coords.accuracy ?? null,
     });
     if (error) {
-      setGeoError(error.message.replace(/^.*?'|'.*$/g, (m) => m) || error.message);
+      setGeoError(error.message);
       toast.error(error.message);
       return false;
     }
@@ -69,7 +69,11 @@ function DutyCheckIn() {
       toast.error("Service number not recognised.");
       return;
     }
-    const record = rows[0];
+    const record = rows?.[0];
+    if (!record) {
+      toast.error("Service number not recognised.");
+      return;
+    }
     if (record.clearance_id.toUpperCase() !== cid) {
       toast.error("Clearance ID does not match this service number.");
       return;
@@ -132,7 +136,7 @@ function DutyCheckIn() {
     <div className="grid-bg min-h-[80vh] py-12">
       <div className="mx-auto max-w-md px-4">
         <div className="flex items-center gap-3">
-          <Emblem className="h-12 w-10" />
+          <Emblem className="h-12 w-12" />
           <div>
             <div className="eyebrow">Field Operations</div>
             <h1 className="font-display text-xl font-black uppercase">Officer Duty Check-In</h1>

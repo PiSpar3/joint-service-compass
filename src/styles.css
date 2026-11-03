@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "leaflet/dist/leaflet.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -146,4 +147,56 @@
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--primary);
+}
+
+/* Leaflet marker dots for the live tracking map */
+.marker-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--dot, #ffb703);
+  border: 2px solid #0b132b;
+  box-shadow: 0 0 0 2px var(--dot, #ffb703), 0 0 10px var(--dot, #ffb703);
+  cursor: pointer;
+}
+.marker-dot--live {
+  animation: marker-pulse 1.6s ease-in-out infinite;
+}
+.marker-dot--selected {
+  box-shadow: 0 0 0 3px #ffffff, 0 0 12px var(--dot, #ffb703);
+}
+@keyframes marker-pulse {
+  0%, 100% { box-shadow: 0 0 0 2px var(--dot), 0 0 6px var(--dot); }
+  50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--dot) 30%, transparent), 0 0 14px var(--dot); }
+}
+.marker-post {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background: #64748b;
+  border: 1.5px solid #0b132b;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px color-mix(in srgb, #64748b 40%, transparent);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #1c2541;
+  color: #e2e8f0;
+  border: 1px solid #ffb70355;
+}
+.leaflet-container {
+  background: #0b132b;
+  font-family: var(--font-body, "Inter", sans-serif);
+}
+/* Darken the standard OSM tiles to fit the tactical theme */
+.leaflet-tile-pane {
+  filter: brightness(0.62) invert(1) contrast(2.6) hue-rotate(195deg) saturate(0.5) brightness(0.82);
+}
+.leaflet-control-attribution {
+  background: rgba(11, 19, 43, 0.8);
+  color: #94a3b8;
+}
+.leaflet-control-attribution a {
+  color: #ffb703;
 }

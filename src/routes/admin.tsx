@@ -1,6 +1,6 @@
 import { createFileRoute, Link, Outlet, redirect, useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ClipboardList, LayoutDashboard, LogOut, Siren, Users } from "lucide-react";
+import { ClipboardList, LayoutDashboard, LogOut, Radar, Siren, Users } from "lucide-react";
 import { Emblem } from "@/components/site/Emblem";
 import { seo } from "@/lib/seo";
 import { supabase } from "@/integrations/supabase/client";
@@ -25,6 +25,7 @@ export const Route = createFileRoute("/admin")({
 
 const LINKS = [
   { to: "/admin", label: "Overview", icon: LayoutDashboard, exact: true },
+  { to: "/admin/tracking", label: "Live Tracking", icon: Radar },
   { to: "/admin/tips", label: "Intelligence Tips", icon: Siren },
   { to: "/admin/applications", label: "Applications", icon: ClipboardList },
   { to: "/admin/personnel", label: "Personnel Registry", icon: Users },
@@ -49,7 +50,7 @@ function AdminLayout() {
     <div className="flex min-h-screen bg-background">
       <aside className="flex w-60 shrink-0 flex-col border-r border-border bg-navy">
         <div className="flex items-center gap-3 border-b border-border p-4">
-          <Emblem className="h-9 w-8" />
+          <Emblem className="h-9 w-9" />
           <div className="leading-tight">
             <div className="font-display text-sm font-black">CJTS COMMAND</div>
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Operations Console</div>

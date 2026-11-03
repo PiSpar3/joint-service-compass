@@ -43,7 +43,7 @@ function AdminLogin() {
     <div className="grid-bg flex min-h-screen items-center justify-center bg-navy px-4">
       <form onSubmit={signIn} className="w-full max-w-sm border border-border bg-card p-8">
         <div className="flex flex-col items-center text-center">
-          <Emblem className="h-14 w-12" />
+          <Emblem className="h-14 w-14" />
           <h1 className="mt-4 font-display text-xl font-black uppercase">High Command Portal</h1>
           <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">Restricted — Authorized Personnel Only</p>
         </div>

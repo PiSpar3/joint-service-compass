@@ -9,8 +9,8 @@ import { seo } from "@/lib/seo";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/verify")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    sn: typeof search.sn === "string" ? search.sn.slice(0, 20) : undefined,
+  validateSearch: (search: Record<string, unknown>): { sn?: string } => ({
+    sn: typeof search["sn"] === "string" ? (search["sn"] as string).slice(0, 20) : undefined,
   }),
   head: () => seo("Personnel Verification Portal", "Verify the service status and clearance of any CJTS officer by service number — now with a scannable QR clearance seal."),
   component: Verify,
