@@ -173,6 +173,7 @@ export function Footer() {
           <ul className="space-y-2 text-muted-foreground">
             <li><Link to="/recruitment" className="hover:text-primary">2026 Recruitment Portal</Link></li>
             <li><Link to="/verify" className="hover:text-primary">Verify Personnel</Link></li>
+            <li><Link to="/duty" className="hover:text-primary">Officer Duty Check-In</Link></li>
             <li><Link to="/tip-line" className="hover:text-primary">Confidential Tip Line</Link></li>
             <li><Link to="/registry" className="hover:text-primary">Missing & Wanted Persons</Link></li>
             <li><Link to="/contact" className="hover:text-primary">Command Headquarters</Link></li>
