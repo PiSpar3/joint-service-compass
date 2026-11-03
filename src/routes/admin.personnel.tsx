@@ -388,7 +388,7 @@ function PersonnelRegistry() {
             <div className="print-area">
               <div className="overflow-hidden rounded border-2 border-primary bg-navy">
                 <div className="flex items-center gap-3 border-b border-primary/40 p-4">
-                  <Emblem className="h-10 w-9" />
+                  <Emblem className="h-10 w-10" />
                   <div>
                     <div className="font-display text-sm font-black tracking-wider">CIVIL JOINT TASK SERVICE</div>
                     <div className="text-[9px] uppercase tracking-[0.25em] text-muted-foreground">Service Identification Card</div>

@@ -94,7 +94,7 @@ export function Header() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
         <Link to="/" className="flex items-center gap-3">
-          <Emblem className="h-11 w-10" />
+          <Emblem className="h-11 w-11" />
           <div className="leading-tight">
             <div className="font-display text-lg font-black tracking-wider">CJTS</div>
             <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Civil Joint Task Service</div>
@@ -154,7 +154,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <Emblem className="h-12 w-11" />
+            <Emblem className="h-12 w-12" />
             <div className="font-display text-lg font-black">CIVIL JOINT TASK SERVICE (CJTS)</div>
           </div>
           <p className="mt-4 text-sm text-muted-foreground">Headquarters Command Complex, Central Business District, FCT, Nigeria.</p>

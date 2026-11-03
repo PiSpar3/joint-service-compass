@@ -50,7 +50,7 @@ function AdminLayout() {
     <div className="flex min-h-screen bg-background">
       <aside className="flex w-60 shrink-0 flex-col border-r border-border bg-navy">
         <div className="flex items-center gap-3 border-b border-border p-4">
-          <Emblem className="h-9 w-8" />
+          <Emblem className="h-9 w-9" />
           <div className="leading-tight">
             <div className="font-display text-sm font-black">CJTS COMMAND</div>
             <div className="text-[10px] uppercase tracking-widest text-muted-foreground">Operations Console</div>

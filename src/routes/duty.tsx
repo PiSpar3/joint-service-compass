@@ -136,7 +136,7 @@ function DutyCheckIn() {
     <div className="grid-bg min-h-[80vh] py-12">
       <div className="mx-auto max-w-md px-4">
         <div className="flex items-center gap-3">
-          <Emblem className="h-12 w-10" />
+          <Emblem className="h-12 w-12" />
           <div>
             <div className="eyebrow">Field Operations</div>
             <h1 className="font-display text-xl font-black uppercase">Officer Duty Check-In</h1>
