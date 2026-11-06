@@ -110,7 +110,7 @@ function PersonnelRegistry() {
       ...EMPTY_FORM,
       service_number: `CJTS-2026-${Math.floor(1000 + Math.random() * 9000)}`,
       state_command: commanderState ?? "FCT HQ",
-      lga_unit: (STATES[commanderState ?? "FCT HQ"] ?? ["AMAC"])[0],
+      lga_unit: (STATES[commanderState ?? "FCT HQ"] ?? ["AMAC"])[0] ?? "AMAC",
     });
     setEditing("NEW");
     setDialogOpen(true);
@@ -187,7 +187,8 @@ function PersonnelRegistry() {
       toast.info("This officer already holds the highest rank on the list.");
       return;
     }
-    void patch(p, { rank: RANKS[idx + 1] }, "PERSONNEL_PROMOTED", `${p.full_name} promoted to ${RANKS[idx + 1]}.`);
+    const next = RANKS[idx + 1] ?? p.rank;
+    void patch(p, { rank: next }, "PERSONNEL_PROMOTED", `${p.full_name} promoted to ${next}.`);
   }
 
   const stateOptions = commanderState ? [commanderState] : STATE_NAMES;

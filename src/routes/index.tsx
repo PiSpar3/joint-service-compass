@@ -37,7 +37,7 @@ function Home() {
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Button asChild variant="hero" size="lg"><Link to="/recruitment"><UserPlus /> 2026 Recruitment Portal</Link></Button>
-            <Button asChild variant="tactical" size="lg"><Link to="/verify" search={{ sn: undefined }}><ShieldCheck /> Verify Personnel Clearance</Link></Button>
+            <Button asChild variant="tactical" size="lg"><Link to="/verify" search={{}}><ShieldCheck /> Verify Personnel Clearance</Link></Button>
             <Button asChild variant="alert" size="lg"><Link to="/tip-line"><Siren /> Submit Confidential Tip</Link></Button>
           </div>
         </div>
