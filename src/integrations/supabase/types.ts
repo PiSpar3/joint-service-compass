@@ -23,6 +23,7 @@ export type Database = {
           id: string
           target: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           actor_email?: string | null
@@ -43,7 +44,7 @@ export type Database = {
       }
       intelligence_tips: {
         Row: {
-          attachments: Json
+          attachments: NonNullable<Json>
           category: string
           created_at: string
           description: string
@@ -56,8 +57,9 @@ export type Database = {
           threat_level: string
           tracking_code: string
         }
+        ComputedFields: never
         Insert: {
-          attachments?: Json
+          attachments?: NonNullable<Json>
           category: string
           created_at?: string
           description: string
@@ -71,7 +73,7 @@ export type Database = {
           tracking_code: string
         }
         Update: {
-          attachments?: Json
+          attachments?: NonNullable<Json>
           category?: string
           created_at?: string
           description?: string
@@ -109,6 +111,7 @@ export type Database = {
           status: string
           unit_wing: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           clearance_id?: string
@@ -166,6 +169,7 @@ export type Database = {
           recorded_at: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           accuracy_m?: number | null
           created_at?: string
@@ -202,7 +206,7 @@ export type Database = {
           category: string
           created_at: string
           date_of_birth: string
-          documents: Json
+          documents: NonNullable<Json>
           education: string
           eligibility_score: number
           email: string
@@ -222,12 +226,13 @@ export type Database = {
           traditional_ruler: string
           vetting_status: string
         }
+        ComputedFields: never
         Insert: {
           application_ref: string
           category: string
           created_at?: string
           date_of_birth: string
-          documents?: Json
+          documents?: NonNullable<Json>
           education: string
           eligibility_score?: number
           email: string
@@ -252,7 +257,7 @@ export type Database = {
           category?: string
           created_at?: string
           date_of_birth?: string
-          documents?: Json
+          documents?: NonNullable<Json>
           education?: string
           eligibility_score?: number
           email?: string
@@ -282,6 +287,7 @@ export type Database = {
           state: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -305,6 +311,7 @@ export type Database = {
           id: string
           service_number: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           found: boolean
@@ -348,7 +355,7 @@ export type Database = {
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       officer_live_locations: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           duty_post_lat: number
           duty_post_lng: number
