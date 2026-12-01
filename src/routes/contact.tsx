@@ -12,7 +12,7 @@ function Contact() {
   const items = [
     { icon: Building2, t: "Headquarters", d: "Headquarters Command Complex, Central Business District, FCT, Nigeria." },
     { icon: Phone, t: "Emergency Response Center", d: "112 / 0800-CJTS-HELP" },
-    { icon: Mail, t: "Public Relations Directorate", d: "press@cjts.gov.ng · media@cjts-portal.org" },
+    { icon: Mail, t: "Public Relations Directorate", d: "cjtslagosdivision@gmail.com" },
     { icon: Globe, t: "Official Portal", d: "www.cjts-portal.org" },
   ];
   return (
@@ -22,7 +22,7 @@ function Contact() {
         {items.map(({ icon: I, t, d }) => (
           <div key={t} className="flex gap-4 border border-border bg-card p-6">
             <I className="h-8 w-8 shrink-0 text-primary" />
-            <div><div className="font-display text-lg font-black uppercase">{t}</div><p className="mt-1 text-muted-foreground">{d}</p></div>
+            <div><div className="font-display text-lg font-black uppercase">{t}</div><p className="mt-1 text-muted-foreground">{t === "Public Relations Directorate" ? <a href="mailto:cjtslagosdivision@gmail.com" className="hover:text-primary">{d}</a> : d}</p></div>
           </div>
         ))}
       </div>

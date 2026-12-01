@@ -165,7 +165,7 @@ export function Footer() {
         <div className="text-sm">
           <div className="eyebrow mb-3">Contact</div>
           <p>Emergency Response Center:<br /><span className="font-bold text-destructive">112 / 0800-CJTS-HELP</span></p>
-          <p className="mt-3">Public Relations Directorate:<br /><span className="text-muted-foreground">press@cjts.gov.ng<br />media@cjts-portal.org</span></p>
+          <p className="mt-3">Public Relations Directorate:<br /><a href="mailto:cjtslagosdivision@gmail.com" className="text-muted-foreground hover:text-primary">cjtslagosdivision@gmail.com</a></p>
           <p className="mt-3">Official Portal: <span className="text-primary">www.cjts-portal.org</span></p>
         </div>
         <div className="text-sm">

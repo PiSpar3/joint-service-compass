@@ -10,6 +10,7 @@
 - [x] Admin modules: tips triage, applications vetting, personnel registry (add/edit, promote, duty status, print ID with QR)
 - [x] Role-appropriate admin access: super_admin nationwide, state_commander own state, desk_officer read-only (RLS + gated UI)
 - [x] End-to-end verification of public + admin flows (browser-tested against the live app)
-- [ ] Email notifications when an application's vetting status changes — BLOCKED on sender domain setup (user owns a domain; scaffold tool requires it first, then wire sendTemplateEmail into a vetting server function)
+- [x] Update public contact email to cjtslagosdivision@gmail.com
+- [ ] Email alerts for new applications, vetting status changes, and key admin activity — recipient is cjtslagosdivision@gmail.com; blocked until a CJTS-owned sender domain is verified
 - [x] Live officer tracking: officer duty check-in page (/duty, phone GPS, service no. + clearance ID), admin duty posts with map picking, 24h movement trail, live map in admin console (auto-refresh), location history table + RLS + RPCs
 - [x] Adopt uploaded official CJTF emblem: replace placeholder Emblem across header/footer/admin/ID cards, set favicon
