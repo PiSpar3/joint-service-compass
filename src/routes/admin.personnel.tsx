@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Printer, Search, Users } from "lucide-react";
+import { Copy, Eye, EyeOff, KeyRound, Pencil, Plus, Printer, RefreshCw, Search, Trash2, Users } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
@@ -34,6 +34,7 @@ type FormState = {
   status: string;
   enlistment_date: string;
   nin_number: string;
+  nin_verified: boolean;
   emergency_contact: string;
   guarantor: string;
 };
@@ -48,6 +49,7 @@ const EMPTY_FORM: FormState = {
   status: "ACTIVE",
   enlistment_date: "",
   nin_number: "",
+  nin_verified: false,
   emergency_contact: "",
   guarantor: "",
 };
@@ -76,11 +78,15 @@ function PersonnelRegistry() {
 
   const [search, setSearch] = useState("");
   const [stateFilter, setStateFilter] = useState("ALL");
+  const [wingFilter, setWingFilter] = useState("ALL");
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editing, setEditing] = useState<Person | "NEW" | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [printTarget, setPrintTarget] = useState<Person | null>(null);
+  const [passcodeTarget, setPasscodeTarget] = useState<Person | null>(null);
+  const [showPasscode, setShowPasscode] = useState(false);
+  const [deleteTarget, setDeleteTarget] = useState<Person | null>(null);
   const [busy, setBusy] = useState(false);
 
   const { data: personnel } = useQuery({
@@ -99,8 +105,13 @@ function PersonnelRegistry() {
   const q = search.trim().toLowerCase();
   const filtered = list.filter(
     (p) =>
-      (!q || p.service_number.toLowerCase().includes(q) || p.full_name.toLowerCase().includes(q)) &&
+      (!q ||
+        p.service_number.toLowerCase().includes(q) ||
+        p.full_name.toLowerCase().includes(q) ||
+        p.lga_unit.toLowerCase().includes(q) ||
+        p.unit_wing.toLowerCase().includes(q)) &&
       (stateFilter === "ALL" || p.state_command === stateFilter) &&
+      (wingFilter === "ALL" || p.unit_wing === wingFilter) &&
       (statusFilter === "ALL" || p.status === statusFilter),
   );
   const activeCount = list.filter((p) => p.status === "ACTIVE").length;
@@ -109,6 +120,7 @@ function PersonnelRegistry() {
     setForm({
       ...EMPTY_FORM,
       service_number: `CJTS-2026-${Math.floor(1000 + Math.random() * 9000)}`,
+      enlistment_date: new Date().toISOString().slice(0, 10),
       state_command: commanderState ?? "FCT HQ",
       lga_unit: (STATES[commanderState ?? "FCT HQ"] ?? ["AMAC"])[0] ?? "AMAC",
     });
@@ -127,6 +139,7 @@ function PersonnelRegistry() {
       status: p.status,
       enlistment_date: p.enlistment_date,
       nin_number: p.nin_number ?? "",
+      nin_verified: p.nin_verified,
       emergency_contact: p.emergency_contact ?? "",
       guarantor: p.guarantor ?? "",
     });
@@ -137,7 +150,7 @@ function PersonnelRegistry() {
   async function save(e: React.FormEvent) {
     e.preventDefault();
     if (editing === null) return;
-    if (!/^\d{11}$/.test(form.nin_number.trim())) {
+    if (form.nin_number.trim() && !/^\d{11}$/.test(form.nin_number.trim())) {
       toast.error("NIN must be exactly 11 digits (or leave it blank).");
       return;
     }
@@ -152,6 +165,7 @@ function PersonnelRegistry() {
       status: form.status,
       enlistment_date: form.enlistment_date,
       nin_number: form.nin_number.trim() || null,
+      nin_verified: form.nin_number.trim() ? form.nin_verified : false,
       emergency_contact: form.emergency_contact.trim() || null,
       guarantor: form.guarantor.trim() || null,
     };
@@ -191,8 +205,38 @@ function PersonnelRegistry() {
     void patch(p, { rank: next }, "PERSONNEL_PROMOTED", `${p.full_name} promoted to ${next}.`);
   }
 
+  async function rotatePasscode(p: Person) {
+    setBusy(true);
+    const { data, error } = await supabase.rpc("rotate_officer_duty_passcode", { _personnel_id: p.id });
+    setBusy(false);
+    if (error || !data) {
+      toast.error(error?.message || "Could not rotate duty check-in code.");
+      return;
+    }
+    setPasscodeTarget({ ...p, duty_passcode: data });
+    setShowPasscode(true);
+    toast.success("New duty check-in code generated. Share it privately with the officer.");
+    queryClient.invalidateQueries({ queryKey: ["admin-personnel"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+  }
+
+  async function deleteOfficer(p: Person) {
+    setBusy(true);
+    const { error } = await supabase.from("personnel").delete().eq("id", p.id);
+    setBusy(false);
+    if (error) {
+      toast.error("Delete failed: " + error.message);
+      return;
+    }
+    await writeAudit("PERSONNEL_DELETED", p.service_number);
+    toast.success(`${p.full_name} removed from the registry.`);
+    setDeleteTarget(null);
+    queryClient.invalidateQueries({ queryKey: ["admin-personnel"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
+  }
+
   const stateOptions = commanderState ? [commanderState] : STATE_NAMES;
-  const setFormField = (k: keyof FormState, v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const setFormField = <K extends keyof FormState>(k: K, v: FormState[K]) => setForm((f) => ({ ...f, [k]: v }));
 
   return (
     <div>
@@ -234,6 +278,13 @@ function PersonnelRegistry() {
           <SelectContent>
             <SelectItem value="ALL">All duty statuses</SelectItem>
             {DUTY_STATUSES.map((s) => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+          </SelectContent>
+        </Select>
+        <Select value={wingFilter} onValueChange={setWingFilter}>
+          <SelectTrigger className="w-48"><SelectValue /></SelectTrigger>
+          <SelectContent>
+            <SelectItem value="ALL">All unit wings</SelectItem>
+            {UNIT_WINGS.map((w) => <SelectItem key={w} value={w}>{w}</SelectItem>)}
           </SelectContent>
         </Select>
       </div>
@@ -279,19 +330,29 @@ function PersonnelRegistry() {
                   )}
                 </td>
                 <td className="p-3">
-                  {canEdit && (
-                    <div className="flex flex-wrap gap-1.5">
+                  <div className="flex flex-wrap gap-1.5">
+                    {canEdit && (
+                      <>
                       <Button variant="outline" size="sm" disabled={busy} onClick={() => promote(p)} title="Promote one rank">
                         <Users /> Promote
                       </Button>
                       <Button variant="outline" size="sm" disabled={busy} onClick={() => openEdit(p)}>
                         <Pencil /> Edit
                       </Button>
-                    </div>
-                  )}
-                  <Button variant="outline" size="sm" className="mt-1.5" onClick={() => setPrintTarget(p)}>
-                    <Printer /> Print ID
-                  </Button>
+                      <Button variant="outline" size="sm" disabled={busy} onClick={() => { setPasscodeTarget(p); setShowPasscode(false); }}>
+                        <KeyRound /> Check-In Code
+                      </Button>
+                      </>
+                    )}
+                    <Button variant="outline" size="sm" onClick={() => setPrintTarget(p)}>
+                      <Printer /> Print ID
+                    </Button>
+                    {isSuper && (
+                      <Button variant="destructive" size="sm" disabled={busy} onClick={() => setDeleteTarget(p)} title="Remove officer">
+                        <Trash2 />
+                      </Button>
+                    )}
+                  </div>
                 </td>
               </tr>
             ))}
@@ -362,6 +423,15 @@ function PersonnelRegistry() {
             <div>
               <Label>NIN (11 digits, optional)</Label>
               <Input className="mt-2 font-mono" value={form.nin_number} onChange={(e) => setFormField("nin_number", e.target.value.replace(/\D/g, ""))} maxLength={11} inputMode="numeric" />
+              <label className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                <input
+                  type="checkbox"
+                  checked={form.nin_verified}
+                  disabled={!form.nin_number.trim()}
+                  onChange={(e) => setFormField("nin_verified", e.target.checked)}
+                />
+                Mark NIN as verified
+              </label>
             </div>
             <div>
               <Label>Emergency Contact</Label>
@@ -419,6 +489,71 @@ function PersonnelRegistry() {
             </div>
           )}
           <Button variant="hero" className="w-full" onClick={() => window.print()}><Printer /> Print ID Card</Button>
+        </DialogContent>
+      </Dialog>
+
+      {/* Duty Check-In Code dialog */}
+      <Dialog open={!!passcodeTarget} onOpenChange={(o) => { if (!o) { setPasscodeTarget(null); setShowPasscode(false); } }}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle className="font-display uppercase">Duty Check-In Code</DialogTitle>
+          </DialogHeader>
+          {passcodeTarget && (
+            <div className="space-y-4">
+              <div className="text-sm">
+                <div className="font-bold">{passcodeTarget.full_name}</div>
+                <div className="font-mono text-xs text-muted-foreground">{passcodeTarget.service_number} · {passcodeTarget.state_command}</div>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                This private code authorizes GPS check-ins on the Officer Duty page. It is never shown on public verification lookups or printed on ID cards.
+              </p>
+              <div className="flex items-center justify-between gap-2 border border-primary/50 bg-card px-4 py-3">
+                <span className="font-mono text-lg font-bold tracking-widest text-primary">
+                  {showPasscode ? passcodeTarget.duty_passcode : "PIN-••••••••"}
+                </span>
+                <div className="flex gap-1.5">
+                  <Button type="button" variant="outline" size="sm" onClick={() => setShowPasscode((s) => !s)} aria-label={showPasscode ? "Hide code" : "Reveal code"}>
+                    {showPasscode ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      void navigator.clipboard.writeText(passcodeTarget.duty_passcode);
+                      toast.success("Duty check-in code copied.");
+                    }}
+                    aria-label="Copy code"
+                  >
+                    <Copy className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+              <Button type="button" variant="tactical" className="w-full" disabled={busy} onClick={() => rotatePasscode(passcodeTarget)}>
+                <RefreshCw /> Rotate Check-In Code
+              </Button>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Delete confirmation dialog */}
+      <Dialog open={!!deleteTarget} onOpenChange={(o) => { if (!o) setDeleteTarget(null); }}>
+        <DialogContent className="max-w-sm">
+          <DialogHeader>
+            <DialogTitle className="font-display uppercase text-destructive">Remove Officer Record</DialogTitle>
+          </DialogHeader>
+          {deleteTarget && (
+            <div className="space-y-4 text-sm">
+              <p className="text-muted-foreground">
+                Permanently delete <strong className="text-foreground">{deleteTarget.full_name}</strong> ({deleteTarget.service_number}) and their location history? For discharged officers, change their duty status instead.
+              </p>
+              <div className="flex justify-end gap-2">
+                <Button variant="outline" onClick={() => setDeleteTarget(null)}>Cancel</Button>
+                <Button variant="destructive" disabled={busy} onClick={() => deleteOfficer(deleteTarget)}>Delete Permanently</Button>
+              </div>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </div>

@@ -149,7 +149,7 @@ function LiveTracking() {
     if (!postTarget) return;
     const lat = Number(postForm.lat);
     const lng = Number(postForm.lng);
-    if (!postForm.name.trim() || Number.isNaN(lat) || Number.isNaN(lng)) {
+    if (!postForm.name.trim() || Number.isNaN(lat) || Number.isNaN(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
       toast.error("Enter a post name and pick or type valid coordinates.");
       return;
     }

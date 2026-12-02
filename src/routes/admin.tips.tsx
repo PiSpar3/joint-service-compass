@@ -1,13 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Fragment, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { ChevronDown, Save, Send } from "lucide-react";
+import { ChevronDown, Save, Search, Send } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { Route as AdminRoute } from "./admin";
 import { writeAudit } from "@/lib/audit";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { seo } from "@/lib/seo";
@@ -37,6 +38,7 @@ function TipsRoom() {
   const queryClient = useQueryClient();
   const [statusFilter, setStatusFilter] = useState("ALL");
   const [threatFilter, setThreatFilter] = useState("ALL");
+  const [search, setSearch] = useState("");
   const [openId, setOpenId] = useState<string | null>(null);
   const [report, setReport] = useState("");
   const [busy, setBusy] = useState(false);
@@ -54,10 +56,17 @@ function TipsRoom() {
   });
 
   const list = tips ?? [];
+  const q = search.trim().toLowerCase();
   const filtered = list.filter(
     (t) =>
       (statusFilter === "ALL" || t.status === statusFilter) &&
-      (threatFilter === "ALL" || t.threat_level === threatFilter),
+      (threatFilter === "ALL" || t.threat_level === threatFilter) &&
+      (!q ||
+        t.tracking_code.toLowerCase().includes(q) ||
+        t.category.toLowerCase().includes(q) ||
+        t.state.toLowerCase().includes(q) ||
+        t.lga.toLowerCase().includes(q) ||
+        t.description.toLowerCase().includes(q)),
   );
   const counts = {
     NEW: list.filter((t) => t.status === "NEW").length,
@@ -92,6 +101,10 @@ function TipsRoom() {
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input className="w-60 pl-9" placeholder="Search code, state, category" value={search} onChange={(e) => setSearch(e.target.value)} />
+        </div>
         <Select value={statusFilter} onValueChange={setStatusFilter}>
           <SelectTrigger className="w-44"><SelectValue /></SelectTrigger>
           <SelectContent>

@@ -20,7 +20,7 @@ type Ping = { at: Date; accuracy: number | null; lat: number; lng: number };
 
 function DutyCheckIn() {
   const [serviceNumber, setServiceNumber] = useState("");
-  const [clearanceId, setClearanceId] = useState("");
+  const [passcode, setPasscode] = useState("");
   const [busy, setBusy] = useState(false);
   const [officer, setOfficer] = useState<WatchOfficer | null>(null);
   const [watching, setWatching] = useState(false);
@@ -30,10 +30,10 @@ function DutyCheckIn() {
   const lastSentRef = useRef(0);
   const officerRef = useRef<WatchOfficer | null>(null);
 
-  async function sendPing(position: GeolocationPosition, sn: string, cid: string) {
+  async function sendPing(position: GeolocationPosition, sn: string, code: string) {
     const { error } = await supabase.rpc("report_officer_location", {
       _service_number: sn,
-      _clearance_id: cid,
+      _clearance_id: code,
       _lat: position.coords.latitude,
       _lng: position.coords.longitude,
       _accuracy_m: position.coords.accuracy ?? null,
@@ -53,9 +53,9 @@ function DutyCheckIn() {
   async function beginWatch(e: React.FormEvent) {
     e.preventDefault();
     const sn = serviceNumber.trim().toUpperCase();
-    const cid = clearanceId.trim().toUpperCase();
-    if (!sn || !cid) {
-      toast.error("Enter both your service number and clearance ID.");
+    const code = passcode.trim().toUpperCase();
+    if (!sn || !code) {
+      toast.error("Enter both your service number and duty check-in code.");
       return;
     }
     if (!("geolocation" in navigator)) {
@@ -63,23 +63,18 @@ function DutyCheckIn() {
       return;
     }
     setBusy(true);
-    const { data: rows, error: vErr } = await supabase.rpc("verify_personnel", { _service_number: sn });
+    const { data: rows, error: vErr } = await supabase.rpc("verify_officer_checkin", {
+      _service_number: sn,
+      _passcode: code,
+    });
     setBusy(false);
     if (vErr || !rows || rows.length === 0) {
-      toast.error("Service number not recognised.");
+      toast.error(vErr?.message || "Service number or duty check-in code not recognised.");
       return;
     }
     const record = rows?.[0];
     if (!record) {
-      toast.error("Service number not recognised.");
-      return;
-    }
-    if (record.clearance_id.toUpperCase() !== cid) {
-      toast.error("Clearance ID does not match this service number.");
-      return;
-    }
-    if (record.status === "DISCHARGED" || record.status === "DECEASED") {
-      toast.error("This service record is closed; duty check-in is disabled.");
+      toast.error("Service number or duty check-in code not recognised.");
       return;
     }
     const me: WatchOfficer = {
@@ -93,7 +88,7 @@ function DutyCheckIn() {
     setBusy(true);
     navigator.geolocation.getCurrentPosition(
       async (pos) => {
-        const ok = await sendPing(pos, sn, cid);
+        const ok = await sendPing(pos, sn, code);
         setBusy(false);
         if (!ok) return;
         officerRef.current = me;
@@ -106,7 +101,7 @@ function DutyCheckIn() {
           (p2) => {
             if (Date.now() - lastSentRef.current < 55_000) return;
             lastSentRef.current = Date.now();
-            void sendPing(p2, sn, cid);
+            void sendPing(p2, sn, code);
           },
           (err) => setGeoError(err.message || "Location signal lost."),
           { enableHighAccuracy: true, maximumAge: 15_000, timeout: 30_000 },
@@ -143,7 +138,7 @@ function DutyCheckIn() {
           </div>
         </div>
         <p className="mt-3 text-sm text-muted-foreground">
-          Sign in with your service number and clearance ID to broadcast your position to your state command.
+          Sign in with your service number and private duty check-in code to broadcast your position to your state command.
           Your device must keep this page open while on duty.
         </p>
 
@@ -161,16 +156,19 @@ function DutyCheckIn() {
               />
             </div>
             <div>
-              <Label>Clearance ID</Label>
+              <Label htmlFor="duty-passcode">Duty Check-In Code</Label>
               <Input
+                id="duty-passcode"
+                type="password"
                 className="mt-2 font-mono uppercase"
-                placeholder="CLR-XXXXXXXX"
-                value={clearanceId}
-                onChange={(e) => setClearanceId(e.target.value)}
+                placeholder="PIN-XXXXXXXX"
+                value={passcode}
+                onChange={(e) => setPasscode(e.target.value)}
                 maxLength={20}
+                autoComplete="off"
                 required
               />
-              <p className="mt-2 text-xs text-muted-foreground">Printed on your service ID card.</p>
+              <p className="mt-2 text-xs text-muted-foreground">Issued privately by your command office — separate from the public clearance ID on your ID card.</p>
             </div>
             <Button type="submit" variant="hero" className="w-full" disabled={busy}>
               <Radar /> {busy ? "Locating…" : "Begin Duty Watch"}

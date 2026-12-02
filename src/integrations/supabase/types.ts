@@ -93,6 +93,7 @@ export type Database = {
           avatar_url: string | null
           clearance_id: string
           created_at: string
+          duty_passcode: string
           duty_post_lat: number | null
           duty_post_lng: number | null
           duty_post_name: string | null
@@ -116,6 +117,7 @@ export type Database = {
           avatar_url?: string | null
           clearance_id?: string
           created_at?: string
+          duty_passcode?: string
           duty_post_lat?: number | null
           duty_post_lng?: number | null
           duty_post_name?: string | null
@@ -138,6 +140,7 @@ export type Database = {
           avatar_url?: string | null
           clearance_id?: string
           created_at?: string
+          duty_passcode?: string
           duty_post_lat?: number | null
           duty_post_lng?: number | null
           duty_post_name?: string | null
@@ -397,6 +400,10 @@ export type Database = {
         }
         Returns: string
       }
+      rotate_officer_duty_passcode: {
+        Args: { _personnel_id: string }
+        Returns: string
+      }
       set_officer_duty_post: {
         Args: {
           _lat: number
@@ -424,6 +431,17 @@ export type Database = {
           created_at: string
           status: string
           tracking_code: string
+        }[]
+      }
+      verify_officer_checkin: {
+        Args: { _passcode: string; _service_number: string }
+        Returns: {
+          full_name: string
+          lga_unit: string
+          rank: string
+          service_number: string
+          state_command: string
+          status: string
         }[]
       }
       verify_personnel: {

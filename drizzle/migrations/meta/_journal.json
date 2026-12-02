@@ -29,6 +29,13 @@
       "when": 1796208155741,
       "tag": "0003_remove_public_upload_submissions_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796208515111,
+      "tag": "0004_harden_checkin_credential_and_function_access",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Lock } from "lucide-react";
 import { toast } from "sonner";
@@ -63,6 +63,11 @@ function AdminLogin() {
         <p className="mt-6 text-center text-xs text-muted-foreground">
           All access attempts are logged and audited. Unauthorized access is a prosecutable offence.
         </p>
+        <div className="mt-4 text-center">
+          <Link to="/" className="text-xs font-bold uppercase tracking-wider text-muted-foreground hover:text-primary">
+            ← Return to Public Portal
+          </Link>
+        </div>
       </form>
     </div>
   );

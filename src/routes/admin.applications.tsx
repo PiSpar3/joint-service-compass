@@ -1,12 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { BadgeCheck, ShieldX, ThumbsDown, ThumbsUp } from "lucide-react";
+import { BadgeCheck, Eye, RotateCcw, Search, ShieldX, ThumbsDown, ThumbsUp } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
 import { writeAudit } from "@/lib/audit";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { seo } from "@/lib/seo";
 
@@ -42,6 +44,8 @@ function label(v: string) {
 function Vetting() {
   const queryClient = useQueryClient();
   const [vettingFilter, setVettingFilter] = useState("ALL");
+  const [search, setSearch] = useState("");
+  const [inspecting, setInspecting] = useState<Application | null>(null);
   const [busy, setBusy] = useState(false);
 
   const { data: apps } = useQuery({
@@ -57,7 +61,16 @@ function Vetting() {
   });
 
   const list = apps ?? [];
-  const filtered = list.filter((a) => vettingFilter === "ALL" || a.vetting_status === vettingFilter);
+  const q = search.trim().toLowerCase();
+  const filtered = list.filter(
+    (a) =>
+      (vettingFilter === "ALL" || a.vetting_status === vettingFilter) &&
+      (!q ||
+        a.application_ref.toLowerCase().includes(q) ||
+        a.full_name.toLowerCase().includes(q) ||
+        a.nin.includes(q) ||
+        a.state_of_origin.toLowerCase().includes(q)),
+  );
   const pending = list.filter((a) => a.vetting_status === "UNDER_REVIEW").length;
 
   async function update(a: Application, patch: Partial<Application>, auditAction: string, message: string) {
@@ -67,6 +80,7 @@ function Vetting() {
     if (error) { toast.error("Update failed: " + error.message); return; }
     await writeAudit(auditAction, `${a.application_ref} · ${a.full_name}`);
     toast.success(message);
+    setInspecting((cur) => (cur && cur.id === a.id ? { ...cur, ...patch } : cur));
     queryClient.invalidateQueries({ queryKey: ["admin-applications"] });
     queryClient.invalidateQueries({ queryKey: ["admin-overview"] });
   }
@@ -76,7 +90,7 @@ function Vetting() {
       a,
       { vetting_status: "SHORTLISTED" },
       "APPLICATION_SHORTLISTED",
-      "Screening pass issued. Candidate will be notified by SMS and email.",
+      "Candidate shortlisted for screening. Their public status check now shows Shortlisted.",
     );
   }
 
@@ -85,11 +99,15 @@ function Vetting() {
       <div className="eyebrow">e-Recruitment</div>
       <h1 className="mt-1 text-2xl font-black uppercase">Application Vetting</h1>
       <p className="mt-2 text-sm text-muted-foreground">
-        Review eligibility scores, verify guarantors, and issue screening passes. Approving an application shortlists
-        the candidate for screening and queues SMS/email notification.
+        Review candidate dossiers and eligibility scores, verify guarantors, and shortlist candidates for screening.
+        Status updates are reflected immediately on the public application status check.
       </p>
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
+        <div className="relative">
+          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <Input className="w-64 pl-9" placeholder="Search ref, name, NIN, state" value={search} onChange={(e) => setSearch(e.target.value)} />
+        </div>
         <Select value={vettingFilter} onValueChange={setVettingFilter}>
           <SelectTrigger className="w-52"><SelectValue /></SelectTrigger>
           <SelectContent>
@@ -144,6 +162,9 @@ function Vetting() {
                 </td>
                 <td className="p-3">
                   <div className="flex flex-col gap-1.5">
+                    <Button variant="outline" size="sm" onClick={() => setInspecting(a)}>
+                      <Eye /> Review
+                    </Button>
                     {a.guarantor_status === "PENDING_VERIFICATION" && (
                       <div className="flex gap-1.5">
                         <Button variant="outline" size="sm" disabled={busy} onClick={() => update(a, { guarantor_status: "VERIFIED" }, "GUARANTOR_VERIFIED", "Guarantor verified.")}>
@@ -164,6 +185,11 @@ function Vetting() {
                         </Button>
                       </div>
                     )}
+                    {a.vetting_status !== "UNDER_REVIEW" && (
+                      <Button variant="outline" size="sm" disabled={busy} onClick={() => update(a, { vetting_status: "UNDER_REVIEW" }, "APPLICATION_REOPENED", "Application returned to review.")}>
+                        <RotateCcw /> Reopen
+                      </Button>
+                    )}
                   </div>
                 </td>
               </tr>
@@ -174,6 +200,54 @@ function Vetting() {
           </tbody>
         </table>
       </div>
+
+      <Dialog open={!!inspecting} onOpenChange={(o) => { if (!o) setInspecting(null); }}>
+        <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle className="font-display uppercase">Candidate Dossier — {inspecting?.application_ref}</DialogTitle>
+          </DialogHeader>
+          {inspecting && (
+            <div className="space-y-6 text-sm">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
+                <div>
+                  <div className="text-lg font-bold">{inspecting.full_name}</div>
+                  <div className="text-xs text-muted-foreground">{label(inspecting.category)} · Submitted {new Date(inspecting.created_at).toLocaleString()}</div>
+                </div>
+                <span className={`border px-2.5 py-1 font-mono text-xs font-bold ${scoreBadge(inspecting.eligibility_score)}`}>
+                  Score {inspecting.eligibility_score}/100
+                </span>
+              </div>
+              <dl className="grid gap-4 sm:grid-cols-2">
+                <div><dt className="eyebrow">NIN</dt><dd className="mt-1 font-mono">{inspecting.nin}</dd></div>
+                <div><dt className="eyebrow">Date of Birth</dt><dd className="mt-1 font-mono">{inspecting.date_of_birth}</dd></div>
+                <div><dt className="eyebrow">Gender / Height</dt><dd className="mt-1">{inspecting.gender} · {inspecting.height_m} m</dd></div>
+                <div><dt className="eyebrow">Contact</dt><dd className="mt-1">{inspecting.email} · {inspecting.phone}</dd></div>
+                <div><dt className="eyebrow">Origin</dt><dd className="mt-1">{inspecting.state_of_origin} · {inspecting.lga}</dd></div>
+                <div><dt className="eyebrow">Education</dt><dd className="mt-1">{inspecting.education} · {inspecting.olevel_credits} O'Level credits</dd></div>
+                <div><dt className="eyebrow">Guarantor</dt><dd className="mt-1">{inspecting.guarantor_name} ({inspecting.guarantor_phone})</dd></div>
+                <div><dt className="eyebrow">Traditional Ruler / Endorser</dt><dd className="mt-1">{inspecting.traditional_ruler}</dd></div>
+                {inspecting.medical_notes && (
+                  <div className="sm:col-span-2"><dt className="eyebrow">Medical Notes</dt><dd className="mt-1 text-muted-foreground">{inspecting.medical_notes}</dd></div>
+                )}
+              </dl>
+              <div className="flex flex-wrap gap-2 border-t border-border pt-4">
+                <Button variant="outline" size="sm" disabled={busy} onClick={() => update(inspecting, { guarantor_status: "VERIFIED" }, "GUARANTOR_VERIFIED", "Guarantor verified.")}>
+                  <BadgeCheck /> Verify Guarantor
+                </Button>
+                <Button variant="outline" size="sm" disabled={busy} onClick={() => update(inspecting, { guarantor_status: "FAILED" }, "GUARANTOR_FAILED", "Guarantor verification failed.")}>
+                  <ShieldX /> Fail Guarantor
+                </Button>
+                <Button variant="hero" size="sm" disabled={busy} onClick={() => shortlist(inspecting)}>
+                  <ThumbsUp /> Approve / Shortlist
+                </Button>
+                <Button variant="destructive" size="sm" disabled={busy} onClick={() => update(inspecting, { vetting_status: "REJECTED" }, "APPLICATION_REJECTED", "Application rejected.")}>
+                  <ThumbsDown /> Reject
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
