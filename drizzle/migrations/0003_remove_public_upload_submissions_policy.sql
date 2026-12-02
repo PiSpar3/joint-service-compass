@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "public upload submissions" ON storage.objects;
