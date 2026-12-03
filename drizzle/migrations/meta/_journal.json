@@ -36,6 +36,13 @@
       "when": 1796208515111,
       "tag": "0004_harden_checkin_credential_and_function_access",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796317093611,
+      "tag": "0005_create_officer_registration_inbox",
+      "breakpoints": true
     }
   ]
 }

@@ -88,6 +88,64 @@ export type Database = {
         }
         Relationships: []
       }
+      officer_registrations: {
+        Row: {
+          created_at: string
+          email: string
+          emergency_contact: string | null
+          enlistment_date: string
+          full_name: string
+          guarantor: string | null
+          id: string
+          lga_unit: string
+          nin_number: string | null
+          phone: string
+          rank: string
+          registration_ref: string
+          service_number: string
+          state_command: string
+          status: string
+          unit_wing: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          emergency_contact?: string | null
+          enlistment_date: string
+          full_name: string
+          guarantor?: string | null
+          id?: string
+          lga_unit: string
+          nin_number?: string | null
+          phone: string
+          rank: string
+          registration_ref?: string
+          service_number: string
+          state_command: string
+          status?: string
+          unit_wing: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          emergency_contact?: string | null
+          enlistment_date?: string
+          full_name?: string
+          guarantor?: string | null
+          id?: string
+          lga_unit?: string
+          nin_number?: string | null
+          phone?: string
+          rank?: string
+          registration_ref?: string
+          service_number?: string
+          state_command?: string
+          status?: string
+          unit_wing?: string
+        }
+        Relationships: []
+      }
       personnel: {
         Row: {
           avatar_url: string | null
@@ -414,6 +472,23 @@ export type Database = {
         Returns: undefined
       }
       submit_application: { Args: { _data: Json }; Returns: string }
+      submit_officer_registration: {
+        Args: {
+          _email: string
+          _emergency_contact?: string
+          _enlistment_date: string
+          _full_name: string
+          _guarantor?: string
+          _lga_unit: string
+          _nin_number?: string
+          _phone: string
+          _rank: string
+          _service_number: string
+          _state_command: string
+          _unit_wing: string
+        }
+        Returns: string
+      }
       submit_tip: {
         Args: {
           _attachments: Json

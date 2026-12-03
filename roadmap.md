@@ -16,3 +16,5 @@
 - [x] Adopt uploaded official CJTF emblem: replace placeholder Emblem across header/footer/admin/ID cards, set favicon
 - [x] Harden access controls: separate private officer duty check-in code from public verification lookup, restrict internal admin/helper DB functions, and switch location read functions to invoker permissions
 - [x] Complete admin portal: mobile-responsive navigation, linked overview KPIs + state breakdown + public verification lookup log, officer check-in code reveal/copy/rotate + optional NIN fix + wing filter + super-admin delete, candidate dossier review modal & search across applications/tips
+- [ ] Public officer registration form with staff-only review list; email alert delivery waits for verified sender domain
+- [ ] Authorize cjtslagosdivision@gmail.com as an admin login after the access role and account profile requirements are confirmed
