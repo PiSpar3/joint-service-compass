@@ -43,6 +43,13 @@
       "when": 1796317093611,
       "tag": "0005_create_officer_registration_inbox",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796372862387,
+      "tag": "0006_create_profile_and_admin_signup",
+      "breakpoints": true
     }
   ]
 }
