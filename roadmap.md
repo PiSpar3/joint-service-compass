@@ -18,3 +18,4 @@
 - [x] Complete admin portal: mobile-responsive navigation, linked overview KPIs + state breakdown + public verification lookup log, officer check-in code reveal/copy/rotate + optional NIN fix + wing filter + super-admin delete, candidate dossier review modal & search across applications/tips
 - [ ] Public officer registration form with staff-only review list; email alert delivery waits for verified sender domain
 - [ ] Restricted first-time signup for cjtslagosdivision@gmail.com with display-name profile and Super Admin access; user creates their own password
+- [x] Clarify admin login password: none exists before first signup; owner sets it privately
